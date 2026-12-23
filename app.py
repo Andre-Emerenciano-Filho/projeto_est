@@ -7,6 +7,12 @@ ticker = st.sidebar.text_input(
 
 st.title(f'Stock price from {ticker}')
 
-fig = plot_history(ticker)
-st.plotly_chart(fig)
+if ticker.strip():
+    try:
+        fig = plot_history(ticker)
+        st.plotly_chart(fig)
+    except ValueError as error:
+        st.error(str(error))
+else:
+    st.info('Digite o ticker de uma ação para consultar o histórico.')
 
